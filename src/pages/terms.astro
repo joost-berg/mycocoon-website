@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/ui/Container.astro';
+import { withBase } from '../utils/withBase';
+---
+
+<BaseLayout title="Voorwaarden | MyCocoon">
+    <section class="bg-navy-50 py-20 sm:py-24 lg:py-32">
+        <Container>
+            <div class="mx-auto max-w-3xl text-center">
+                <span class="text-sm font-semibold uppercase tracking-[0.14em] text-brand-600">
+                    Voorwaarden
+                </span>
+                <h1 class="mt-4 font-heading text-4xl font-bold tracking-[-0.035em] text-navy-950 sm:text-5xl">
+                    Kies je taal
+                </h1>
+                <p class="mt-6 text-lg leading-8 text-navy-600">
+                    Lees de algemene voorwaarden van MyCocoon in het Nederlands of Engels.
+                </p>
+            </div>
+
+            <div class="mx-auto mt-12 grid max-w-4xl gap-6 md:grid-cols-2">
+                <a
+                    href={withBase('/terms/MyCocoon_Gebruikersvoorwaarden_v1.1_NL.pdf')}
+                    class="group rounded-2xl border border-navy-100 bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:border-brand-300 hover:shadow-lg"
+                >
+                    <span class="text-sm font-semibold uppercase tracking-[0.12em] text-brand-600">
+                        Nederlands
+                    </span>
+                    <h2 class="mt-3 font-heading text-2xl font-bold text-navy-950">
+                        Gebruikersvoorwaarden
+                    </h2>
+                    <p class="mt-3 leading-7 text-navy-600">
+                        Bekijk de Nederlandse algemene voorwaarden als PDF.
+                    </p>
+                    <span class="mt-6 inline-flex font-semibold text-brand-700 group-hover:text-brand-800">
+                        Open document
+                    </span>
+                </a>
+
+                <a
+                    href={withBase('/terms/MyCocoon_Terms_of_Use_v1.1_EN.pdf')}
+                    class="group rounded-2xl border border-navy-100 bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:border-brand-300 hover:shadow-lg"
+                >
+                    <span class="text-sm font-semibold uppercase tracking-[0.12em] text-brand-600">
+                        English
+                    </span>
+                    <h2 class="mt-3 font-heading text-2xl font-bold text-navy-950">
+                        Terms of Use
+                    </h2>
+                    <p class="mt-3 leading-7 text-navy-600">
+                        Read the English terms of use as a PDF.
+                    </p>
+                    <span class="mt-6 inline-flex font-semibold text-brand-700 group-hover:text-brand-800">
+                        Open document
+                    </span>
+                </a>
+            </div>
+        </Container>
+    </section>
+</BaseLayout>
