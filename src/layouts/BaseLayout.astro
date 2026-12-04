@@ -9,9 +9,9 @@ interface Props {
 
 const { title } = Astro.props;
 
-// Only the GitHub Pages preview disables indexing.
-// Production builds must leave GITHUB_PAGES unset; verify robots tags at launch.
-const isPreview = process.env.GITHUB_PAGES === 'true';
+const isPreview =
+    process.env.GITHUB_PAGES === 'true' &&
+    process.env.PUBLIC_SITE_URL !== 'https://mycocoon.nl';
 ---
 
 <!doctype html>

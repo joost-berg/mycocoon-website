@@ -18,6 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GITHUB_PAGES: 'true'
+      PUBLIC_SITE_URL: 'https://mycocoon.nl'
     steps:
       - uses: actions/checkout@v7
       - name: Install, build and upload Astro site
