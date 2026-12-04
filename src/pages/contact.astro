@@ -137,7 +137,7 @@ import Button from '../components/ui/Button.astro';
 <script>
     const form = document.querySelector('#contact-form');
     const status = document.querySelector('#contact-status');
-    const submitButton = form?.querySelector('button[type="submit"]');
+    const submitButton = form?.querySelector('button');
 
     form?.addEventListener('submit', async (event) => {
         event.preventDefault();
