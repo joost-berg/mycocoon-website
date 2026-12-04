@@ -23,18 +23,10 @@ import Container from '../ui/Container.astro';
                 </h2>
 
                 <nav class="mt-4 flex flex-col gap-3">
-                    <a href="#platform" class="text-sm text-navy-600 hover:text-brand-600">
-                        Platform
-                    </a>
-                    <a href="#voor-wie" class="text-sm text-navy-600 hover:text-brand-600">
-                        Voor wie
-                    </a>
-                    <a href="#koppelingen" class="text-sm text-navy-600 hover:text-brand-600">
-                        Koppelingen
-                    </a>
-                    <a href="#veiligheid" class="text-sm text-navy-600 hover:text-brand-600">
-                        Veiligheid
-                    </a>
+                    <a href="#platform" class="text-sm text-navy-600 hover:text-brand-600">Platform</a>
+                    <a href="#voor-wie" class="text-sm text-navy-600 hover:text-brand-600">Voor wie</a>
+                    <a href="#koppelingen" class="text-sm text-navy-600 hover:text-brand-600">Koppelingen</a>
+                    <a href="#veiligheid" class="text-sm text-navy-600 hover:text-brand-600">Veiligheid</a>
                 </nav>
             </div>
 
@@ -44,16 +36,27 @@ import Container from '../ui/Container.astro';
                 </h2>
 
                 <nav class="mt-4 flex flex-col gap-3">
-                    <a
-                        href="mailto:info@mycocoon.nl"
-                        class="text-sm text-navy-600 hover:text-brand-600"
-                    >
+                    <a href="mailto:info@mycocoon.nl" class="text-sm text-navy-600 hover:text-brand-600">
                         info@mycocoon.nl
                     </a>
 
-                    <a href={withBase('/privacy')} class="text-sm text-navy-600 hover:text-brand-600">
-                        Privacy
-                    </a>
+                    <div class="mt-1">
+                        <p class="text-sm font-semibold text-navy-800">Privacy</p>
+                        <div class="mt-2 flex flex-wrap gap-x-3 gap-y-1">
+                            <a
+                                href={withBase('/privacy/privacyverklaring-nl.pdf')}
+                                class="text-sm text-navy-600 underline decoration-navy-200 underline-offset-2 hover:text-brand-600"
+                            >
+                                Nederlands
+                            </a>
+                            <a
+                                href={withBase('/privacy/privacy-policy-en.pdf')}
+                                class="text-sm text-navy-600 underline decoration-navy-200 underline-offset-2 hover:text-brand-600"
+                            >
+                                English
+                            </a>
+                        </div>
+                    </div>
 
                     <a href={withBase('/voorwaarden')} class="text-sm text-navy-600 hover:text-brand-600">
                         Voorwaarden
@@ -64,7 +67,6 @@ import Container from '../ui/Container.astro';
 
         <div class="mt-10 flex flex-col gap-3 border-t border-navy-100 pt-6 text-sm text-navy-500 sm:flex-row sm:items-center sm:justify-between">
             <p>© {new Date().getFullYear()} MyCocoon B.V. Alle rechten voorbehouden.</p>
-
             <p>Software voor moderne kraamzorg.</p>
         </div>
     </Container>
