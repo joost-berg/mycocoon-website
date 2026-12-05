@@ -12,7 +12,7 @@ const navigation = [
 ];
 ---
 
-<header class="border-b border-navy-100 bg-white/95 backdrop-blur">
+<header id="site-header" class="sticky top-0 z-50 border-b border-navy-100 bg-white/95 backdrop-blur">
     <Container class="flex h-20 items-center justify-between">
         <a
             href={withBase('/')}
@@ -95,4 +95,35 @@ const navigation = [
         toggle.setAttribute('aria-expanded', String(!isOpen));
         menu?.classList.toggle('hidden');
     });
+
+    const header = document.querySelector('#site-header');
+    let lastY = Math.max(0, window.scrollY);
+
+    window.addEventListener('scroll', () => {
+        const maxY = document.documentElement.scrollHeight - window.innerHeight;
+        const y = Math.max(0, Math.min(window.scrollY, maxY));
+
+        if (y <= 8 || toggle?.getAttribute('aria-expanded') === 'true') {
+            header?.removeAttribute('data-scroll-hidden');
+        } else if (Math.abs(y - lastY) < 6) {
+            return;
+        } else {
+            header?.toggleAttribute('data-scroll-hidden', y < lastY);
+        }
+
+        lastY = y;
+    }, { passive: true });
 </script>
+
+<style>
+    #site-header[data-scroll-hidden]:not(:has(:focus-visible)) {
+        transform: translateY(-100%);
+        pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        #site-header {
+            transition: transform 180ms ease;
+        }
+    }
+</style>
