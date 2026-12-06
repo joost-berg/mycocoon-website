@@ -108,7 +108,7 @@ const navigation = [
         } else if (Math.abs(y - lastY) < 6) {
             return;
         } else {
-            header?.toggleAttribute('data-scroll-hidden', y < lastY);
+            header?.toggleAttribute('data-scroll-hidden', y > lastY);
         }
 
         lastY = y;
